@@ -1,7 +1,8 @@
 # Write your MySQL query statement below
-SELECT t.id 
-FROM Weather AS y
-CROSS JOIN
-Weather AS t
-WHERE DATEDIFF(t.recordDate, y.recordDate) = 1 AND
-(t.temperature > y.temperature);
+select w1.id
+from
+weather as w1
+join
+weather as w2
+on subdate(w1.recordDate, 1) = w2.recordDate
+where w1.temperature > w2.temperature;
